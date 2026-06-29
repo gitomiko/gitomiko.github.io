@@ -4,16 +4,17 @@ title: Portfolio
 permalink: /portfolio/
 ---
 
-A few projects I'm proud of. Replace these with your own.
+Selected work — with images, video, and write-ups. Click any project for the full story.
 
-### Project One
-A one-line description of what it does and why it matters.
-[Live demo](https://example.com) · [Source](https://github.com/username/project-one)
-
-### Project Two
-A one-line description of what it does and why it matters.
-[Live demo](https://example.com) · [Source](https://github.com/username/project-two)
-
-### Project Three
-A one-line description of what it does and why it matters.
-[Live demo](https://example.com) · [Source](https://github.com/username/project-three)
+<ul class="work-grid">
+  {% assign projects = site.projects | sort: 'date' | reverse %}
+  {% for p in projects %}
+    <li class="work-card">
+      <a href="{{ p.url | relative_url }}">
+        {% if p.thumbnail %}<span class="work-thumb"><img src="{{ p.thumbnail | relative_url }}" alt="{{ p.title }}" loading="lazy"></span>{% endif %}
+        <span class="work-title">{{ p.title }}</span>
+        {% if p.summary %}<span class="work-summary">{{ p.summary }}</span>{% endif %}
+      </a>
+    </li>
+  {% endfor %}
+</ul>

@@ -1,6 +1,7 @@
 # Personal Site (Jekyll + GitHub Pages)
 
-A portfolio and blog built with Jekyll and the `minima` theme, deployed via
+A portfolio and blog built with Jekyll using custom layouts (in `_layouts/`)
+and a minimal black-and-white stylesheet — no external theme. Deployed via
 GitHub Pages' built-in Jekyll build.
 
 ## File overview
@@ -13,14 +14,14 @@ GitHub Pages' built-in Jekyll build.
 | `portfolio.md`           | Portfolio / projects page.                           |
 | `blog.md`                | Lists all blog posts.                                |
 | `_posts/`                | Blog posts, named `YYYY-MM-DD-title.md`.             |
-| `assets/css/style.scss`  | Imports the theme + your CSS overrides.              |
+| `_layouts/`              | Custom HTML layouts (default, home, page, post).     |
+| `assets/css/style.scss`  | The site's black-and-white stylesheet.               |
 | `Gemfile`                | Gem versions matching GitHub Pages (local preview).  |
 | `.gitignore`             | Ignores build output and local files.                |
 
 ## Before you publish — edit these
 
-1. In `_config.yml`: set `url` to `https://YOURNAME.github.io`, update
-   `minima.social_links.github`, and review `title` / `description`.
+1. In `_config.yml`: review `title`, `description`, `url`, and `github_username`.
 2. If this is a **project site** (repo NOT named `username.github.io`), set
    `baseurl: "/your-repo-name"` in `_config.yml`.
 3. Replace placeholder content in `about.md`, `portfolio.md`, and the sample post.

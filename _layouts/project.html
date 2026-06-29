@@ -1,0 +1,34 @@
+---
+layout: default
+---
+<article class="project">
+  <header class="post-head">
+    {% if page.date %}<time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %Y' }}</time>{% endif %}
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.summary %}<p class="project-summary">{{ page.summary }}</p>{% endif %}
+  </header>
+
+  {% if page.youtube %}
+  <div class="embed">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube }}" title="{{ page.title }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  {% elsif page.vimeo %}
+  <div class="embed">
+    <iframe src="https://player.vimeo.com/video/{{ page.vimeo }}" title="{{ page.title }}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  {% elsif page.thumbnail %}
+  <img class="project-hero" src="{{ page.thumbnail | relative_url }}" alt="{{ page.title }}">
+  {% endif %}
+
+  {% if page.links %}
+  <p class="project-links">
+    {% for l in page.links %}<a href="{{ l.url }}">{{ l.label }} &rarr;</a>{% endfor %}
+  </p>
+  {% endif %}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <a class="back-link" href="{{ '/portfolio/' | relative_url }}">&larr; All projects</a>
+</article>

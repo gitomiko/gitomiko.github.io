@@ -1,9 +1,9 @@
 ---
 layout: home
 title: Home
+heading: "Wak Gito"
 ---
 
-Hi, I'm **Wak Gito** — welcome to my corner of the web.
-
-I build things and write about them here. Check out my [portfolio](/portfolio/)
-to see selected work, or read the [blog](/blog/) for recent posts.
+I build things and write about them. This is my space for selected work
+and the occasional post on what I'm learning. Start with the
+[portfolio](/portfolio/), or read the [blog](/blog/).

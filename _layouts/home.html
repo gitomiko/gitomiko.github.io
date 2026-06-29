@@ -1,0 +1,44 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1>{{ page.heading | default: site.title }}</h1>
+  <div class="intro-lead">
+    {{ content }}
+  </div>
+</section>
+
+{% assign featured = site.projects | where: 'featured', true | sort: 'date' | reverse %}
+{% if featured.size > 0 %}
+<section class="work-section">
+  <h2 class="feed-title">Selected work</h2>
+  <ul class="work-grid">
+    {% for p in featured %}
+    <li class="work-card">
+      <a href="{{ p.url | relative_url }}">
+        {% if p.thumbnail %}<span class="work-thumb"><img src="{{ p.thumbnail | relative_url }}" alt="{{ p.title }}" loading="lazy"></span>{% endif %}
+        <span class="work-title">{{ p.title }}</span>
+        {% if p.summary %}<span class="work-summary">{{ p.summary }}</span>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="see-all"><a href="{{ '/portfolio/' | relative_url }}">See all projects &rarr;</a></p>
+</section>
+{% endif %}
+
+{% if site.posts.size > 0 %}
+<section class="post-feed">
+  <h2 class="feed-title">Writing</h2>
+  <ul class="post-list">
+    {% for post in site.posts limit:5 %}
+    <li class="post-item">
+      <a href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y &middot; %b %-d' }}</time>
+        <span class="post-item-title">{{ post.title }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

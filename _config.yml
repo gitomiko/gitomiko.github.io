@@ -12,26 +12,21 @@ email: gitomiko@gmail.com
 baseurl: ""
 url: "https://gitomiko.github.io"
 
-# --- Theme & plugins (GitHub Pages whitelisted) ---
-theme: minima
+# --- Plugins (GitHub Pages whitelisted) ---
+# No theme: this site uses its own custom layouts in _layouts/ and CSS.
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
 
-# --- Minima theme options ---
-minima:
-  skin: classic            # classic | dark | solarized
-  social_links:
-    github: gitomiko
-    # twitter: username
-    # linkedin: username
+# --- Social ---
+github_username: gitomiko
 
-# --- Navigation (shows in the header) ---
-header_pages:
-  - about.md
-  - portfolio.md
-  - blog.md
+# --- Collections ---
+collections:
+  projects:
+    output: true
+    permalink: /portfolio/:name/
 
 # --- Defaults ---
 defaults:
@@ -40,6 +35,11 @@ defaults:
       type: posts
     values:
       layout: post
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
 
 # --- Build settings ---
 markdown: kramdown

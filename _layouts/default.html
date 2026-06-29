@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- seo -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {%- feed_meta -%}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav class="site-nav">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <a href="{{ '/portfolio/' | relative_url }}">Portfolio</a>
+        <a href="{{ '/blog/' | relative_url }}">Blog</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-group">{{ site.title }} &#10039; {{ site.tagline }} &#10039; {{ site.title }} &#10039; {{ site.tagline }} &#10039; {{ site.title }} &#10039; {{ site.tagline }} &#10039;&nbsp;</span>
+      <span class="marquee-group">{{ site.title }} &#10039; {{ site.tagline }} &#10039; {{ site.title }} &#10039; {{ site.tagline }} &#10039; {{ site.title }} &#10039; {{ site.tagline }} &#10039;&nbsp;</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; {{ site.time | date: '%Y' }} {{ site.author | default: site.title }}</span>
+      <span class="footer-links">
+        <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+        <a href="mailto:{{ site.email }}">Email</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

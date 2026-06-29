@@ -6,12 +6,11 @@ permalink: /blog/
 
 <ul class="post-list">
   {% for post in site.posts %}
-    <li>
-      <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
-      <h3>
-        <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </h3>
-      {% if post.excerpt %}<p>{{ post.excerpt | strip_html | truncatewords: 30 }}</p>{% endif %}
+    <li class="post-item">
+      <a href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y &middot; %b %-d" }}</time>
+        <span class="post-item-title">{{ post.title }}</span>
+      </a>
     </li>
   {% endfor %}
 </ul>
