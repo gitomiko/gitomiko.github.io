@@ -1,0 +1,52 @@
+# --- Site settings ---
+title: Wak Gito
+tagline: Portfolio & Blog
+description: >-
+  Personal portfolio and blog of Wak Gito.
+author: Wak Gito
+email: gitomiko@gmail.com
+
+# --- URLs ---
+# For a USER site (repo named username.github.io) leave baseurl empty.
+# For a PROJECT site (any repo name) set baseurl to "/your-repo-name".
+baseurl: ""
+url: "https://gitomiko.github.io"
+
+# --- Theme & plugins (GitHub Pages whitelisted) ---
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# --- Minima theme options ---
+minima:
+  skin: classic            # classic | dark | solarized
+  social_links:
+    github: gitomiko
+    # twitter: username
+    # linkedin: username
+
+# --- Navigation (shows in the header) ---
+header_pages:
+  - about.md
+  - portfolio.md
+  - blog.md
+
+# --- Defaults ---
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# --- Build settings ---
+markdown: kramdown
+permalink: /blog/:year/:month/:day/:title/
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

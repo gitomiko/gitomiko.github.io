@@ -1,0 +1,12 @@
+---
+# Front matter (even if empty) is required so Jekyll processes this file.
+---
+
+@import "minima";
+
+/* --- Your custom overrides go below --- */
+
+/* Example: a slightly wider content column */
+.wrapper {
+  max-width: 820px;
+}
